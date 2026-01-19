@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 180 20% 98%;
+    --foreground: 180 50% 5%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 180 50% 5%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 180 50% 5%;
+
+    --primary: 175 75% 30%;
+    --primary-foreground: 180 20% 98%;
+
+    --secondary: 180 30% 92%;
+    --secondary-foreground: 175 75% 20%;
+
+    --muted: 180 10% 90%;
+    --muted-foreground: 180 10% 40%;
+
+    --accent: 175 75% 45%;
+    --accent-foreground: 180 20% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 180 20% 98%;
+
+    --border: 180 10% 85%;
+    --input: 180 10% 85%;
+    --ring: 175 75% 30%;
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 180 50% 3%;
+    --foreground: 180 20% 98%;
+
+    --card: 180 50% 5%;
+    --card-foreground: 180 20% 98%;
+
+    --popover: 180 50% 5%;
+    --popover-foreground: 180 20% 98%;
+
+    --primary: 175 75% 45%;
+    --primary-foreground: 180 50% 5%;
+
+    --secondary: 180 30% 10%;
+    --secondary-foreground: 180 20% 98%;
+
+    --muted: 180 10% 15%;
+    --muted-foreground: 180 10% 65%;
+
+    --accent: 175 75% 45%;
+    --accent-foreground: 180 20% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 180 20% 98%;
+
+    --border: 180 10% 20%;
+    --input: 180 10% 20%;
+    --ring: 175 75% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+.glass-panel {
+  @apply backdrop-blur-md bg-white/70 dark:bg-black/40 border border-white/20 dark:border-white/10 shadow-xl;
+}
+
+.council-stage-card {
+  @apply p-4 rounded-xl border border-border/50 bg-card/50 backdrop-blur-sm transition-all duration-300;
+}
+
+.council-stage-card.active {
+  @apply border-primary ring-2 ring-primary/20 scale-[1.02] shadow-lg;
+}
+
+.stage-number {
+  @apply w-8 h-8 rounded-full flex items-center justify-center bg-primary text-primary-foreground font-bold text-sm mb-3;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/20 rounded-full hover:bg-muted-foreground/30;
+}
