@@ -9,36 +9,36 @@ function App() {
   const [currentConversationId, setCurrentConversationId] = useState(null);
   const [currentConversation, setCurrentConversation] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [conversationsVersion, setConversationsVersion] = useState(0);
 
   // Load conversations on mount
   useEffect(() => {
+    const loadConversations = async () => {
+      try {
+        const convs = await api.listConversations();
+        setConversations(convs);
+      } catch (error) {
+        console.error('Failed to load conversations:', error);
+      }
+    };
     loadConversations();
-  }, []);
+  }, [conversationsVersion]);
 
   // Load conversation details when selected
   useEffect(() => {
+    const loadConversation = async (id) => {
+      try {
+        const conv = await api.getConversation(id);
+        setCurrentConversation(conv);
+      } catch (error) {
+        console.error('Failed to load conversation:', error);
+      }
+    };
+
     if (currentConversationId) {
       loadConversation(currentConversationId);
     }
   }, [currentConversationId]);
-
-  const loadConversations = async () => {
-    try {
-      const convs = await api.listConversations();
-      setConversations(convs);
-    } catch (error) {
-      console.error('Failed to load conversations:', error);
-    }
-  };
-
-  const loadConversation = async (id) => {
-    try {
-      const conv = await api.getConversation(id);
-      setCurrentConversation(conv);
-    } catch (error) {
-      console.error('Failed to load conversation:', error);
-    }
-  };
 
   const handleNewConversation = async () => {
     try {
@@ -152,12 +152,12 @@ function App() {
 
           case 'title_complete':
             // Reload conversations to get updated title
-            loadConversations();
+            setConversationsVersion(v => v + 1);
             break;
 
           case 'complete':
             // Stream complete, reload conversations list
-            loadConversations();
+            setConversationsVersion(v => v + 1);
             setIsLoading(false);
             break;
 
